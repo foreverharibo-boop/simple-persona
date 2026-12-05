@@ -99,19 +99,6 @@
     --sp-name-weight: 700;
 }
 
-/* ---- Glass preset ---------------------------------------- */
-#user_avatar_block.sp-enabled.sp-theme-glass,
-#sp-current-bar.sp-theme-glass {
-    --sp-radius: 18px;
-    --sp-avatar-corner: 16px;
-    --sp-card-bg: rgba(255, 255, 255, 0.1);
-    --sp-card-bg-hover: rgba(255, 255, 255, 0.16);
-    --sp-card-bg-active: rgba(255, 255, 255, 0.22);
-    --sp-border: rgba(255, 255, 255, 0.25);
-    --sp-border-hover: rgba(255, 255, 255, 0.4);
-    --sp-glow: 0 0 16px color-mix(in srgb, var(--sp-accent) 45%, transparent);
-    --sp-name-weight: 600;
-}
 
 /* ---- Crystal Glass Light: clear surface + fixed reflection */
 #user_avatar_block.sp-enabled.sp-theme-crystal-glass-light,
@@ -132,53 +119,6 @@
     --sp-text: #202126;
 }
 
-/* ---- Paper preset ---------------------------------------- */
-#user_avatar_block.sp-enabled.sp-theme-paper,
-#sp-current-bar.sp-theme-paper {
-    --sp-radius: 22px;
-    --sp-avatar-corner: 20px;
-    --sp-card-bg: #f7f1e8;
-    --sp-card-bg-hover: #fffaf2;
-    --sp-card-bg-active: color-mix(in srgb, var(--sp-accent) 16%, #f7f1e8);
-    --sp-border: rgba(0, 0, 0, 0.06);
-    --sp-border-hover: color-mix(in srgb, var(--sp-accent) 40%, transparent);
-    --sp-border-width: 1.5px;
-    --sp-glow: 0 4px 14px color-mix(in srgb, var(--sp-accent) 30%, transparent);
-    --sp-name-weight: 600;
-    --sp-text: #4a4038;
-}
-
-/* ---- Cute: Bubble Pink 🫧💕 ------------------------------- */
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink,
-#sp-current-bar.sp-theme-bubble-pink {
-    --sp-radius: 18px;
-    --sp-avatar-corner: 50%;
-    --sp-accent: #ff8fc4;
-    --sp-card-bg: transparent;
-    --sp-card-bg-hover: rgba(255, 255, 255, 0.35);
-    --sp-card-bg-active: transparent;
-    --sp-border: transparent;
-    --sp-border-hover: transparent;
-    --sp-glow: none;
-    --sp-name-weight: 700;
-    --sp-text: #e0559a;
-}
-
-/* ---- Cute: Bubble Sky 🫧💙 -------------------------------- */
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky,
-#sp-current-bar.sp-theme-bubble-sky {
-    --sp-radius: 18px;
-    --sp-avatar-corner: 50%;
-    --sp-accent: #7cc0ff;
-    --sp-card-bg: transparent;
-    --sp-card-bg-hover: rgba(255, 255, 255, 0.35);
-    --sp-card-bg-active: transparent;
-    --sp-border: transparent;
-    --sp-border-hover: transparent;
-    --sp-glow: none;
-    --sp-name-weight: 700;
-    --sp-text: #3d8fd6;
-}
 
 /* ---- Cute: Heart Pink 💕 ---------------------------------- */
 #user_avatar_block.sp-enabled.sp-theme-heart-pink,
@@ -599,31 +539,6 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
-/* ---- GLASS: frosted translucent cards -------------------- */
-#user_avatar_block.sp-enabled.sp-theme-glass .avatar-container {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    overflow: hidden;
-}
-/* Diagonal glossy highlight — independent of card color, so Glass
-   stays visually distinct from Paper even when a custom card color
-   is applied. */
-#user_avatar_block.sp-enabled.sp-theme-glass .avatar-container::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.02) 55%);
-    pointer-events: none;
-    z-index: 0;
-}
-#user_avatar_block.sp-enabled.sp-theme-glass .avatar-container > * {
-    position: relative;
-    z-index: 1;
-}
 
 /* ---- CRYSTAL GLASS: transparent cards with fixed highlights */
 #user_avatar_block.sp-enabled.sp-theme-crystal-glass-light .avatar-container,
@@ -687,21 +602,6 @@
 }
 
 
-/* ============================================================
-   CUTE THEMES — Bubble & Heart (pink / sky)
-   ============================================================ */
-
-/* Panel pastel backgrounds + scattered emoji tile */
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink {
-    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIiB2aWV3Qm94PSIwIDAgMTEwIDExMCI+PHRleHQgeD0iMTAiIHk9IjI0IiBmb250LXNpemU9IjE1IiBvcGFjaXR5PSIwLjU1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTUgMTAgMjQpIj7wn5KVPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSIxNiIgZm9udC1zaXplPSIxMiIgb3BhY2l0eT0iMC40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTggNjAgMTYpIj7wn6unPC90ZXh0Pjx0ZXh0IHg9Ijg4IiB5PSI0MCIgZm9udC1zaXplPSIxNiIgb3BhY2l0eT0iMC41IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgODggNDApIj7wn5KXPC90ZXh0Pjx0ZXh0IHg9IjMwIiB5PSI1MiIgZm9udC1zaXplPSIxMyIgb3BhY2l0eT0iMC40OCIgdHJhbnNmb3JtPSJyb3RhdGUoMjAgMzAgNTIpIj7inKg8L3RleHQ+PHRleHQgeD0iNzIiIHk9IjY2IiBmb250LXNpemU9IjE0IiBvcGFjaXR5PSIwLjUiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA3MiA2NikiPvCfjoA8L3RleHQ+PHRleHQgeD0iMTQiIHk9IjgyIiBmb250LXNpemU9IjEyIiBvcGFjaXR5PSIwLjQ0IiB0cmFuc2Zvcm09InJvdGF0ZSgxMiAxNCA4MikiPvCfkp48L3RleHQ+PHRleHQgeD0iNDgiIHk9IjkyIiBmb250LXNpemU9IjE1IiBvcGFjaXR5PSIwLjUiIHRyYW5zZm9ybT0icm90YXRlKC04IDQ4IDkyKSI+8J+SlTwvdGV4dD48dGV4dCB4PSI5NSIgeT0iODgiIGZvbnQtc2l6ZT0iMTEiIG9wYWNpdHk9IjAuNCIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgOTUgODgpIj7wn6unPC90ZXh0Pjwvc3ZnPg==") repeat, linear-gradient(160deg, #fff5fa, #ffe6f2);
-    border-radius: 16px;
-    padding: 12px 8px;
-}
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky {
-    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIiB2aWV3Qm94PSIwIDAgMTEwIDExMCI+PHRleHQgeD0iMTAiIHk9IjI0IiBmb250LXNpemU9IjE1IiBvcGFjaXR5PSIwLjU1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTUgMTAgMjQpIj7wn5KZPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSIxNiIgZm9udC1zaXplPSIxMiIgb3BhY2l0eT0iMC40NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTggNjAgMTYpIj7wn6unPC90ZXh0Pjx0ZXh0IHg9Ijg4IiB5PSI0MCIgZm9udC1zaXplPSIxNiIgb3BhY2l0eT0iMC41IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgODggNDApIj7inKg8L3RleHQ+PHRleHQgeD0iMzAiIHk9IjUyIiBmb250LXNpemU9IjEzIiBvcGFjaXR5PSIwLjQ4IiB0cmFuc2Zvcm09InJvdGF0ZSgyMCAzMCA1MikiPuKtkDwvdGV4dD48dGV4dCB4PSI3MiIgeT0iNjYiIGZvbnQtc2l6ZT0iMTQiIG9wYWNpdHk9IjAuNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDcyIDY2KSI+8J+ptTwvdGV4dD48dGV4dCB4PSIxNCIgeT0iODIiIGZvbnQtc2l6ZT0iMTIiIG9wYWNpdHk9IjAuNDQiIHRyYW5zZm9ybT0icm90YXRlKDEyIDE0IDgyKSI+8J+SpzwvdGV4dD48dGV4dCB4PSI0OCIgeT0iOTIiIGZvbnQtc2l6ZT0iMTUiIG9wYWNpdHk9IjAuNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTggNDggOTIpIj7wn5KZPC90ZXh0Pjx0ZXh0IHg9Ijk1IiB5PSI4OCIgZm9udC1zaXplPSIxMSIgb3BhY2l0eT0iMC40IiB0cmFuc2Zvcm09InJvdGF0ZSgyMiA5NSA4OCkiPvCfq6c8L3RleHQ+PC9zdmc+") repeat, linear-gradient(160deg, #f0f8ff, #e3f1ff);
-    border-radius: 16px;
-    padding: 12px 8px;
-}
 #user_avatar_block.sp-enabled.sp-theme-heart-pink {
     background: linear-gradient(160deg, #fff5fa, #ffe6f2);
     border-radius: 16px;
@@ -713,46 +613,6 @@
     padding: 12px 8px;
 }
 
-/* ---- BUBBLE: glossy 3D bubble avatars -------------------- */
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container,
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container {
-    box-shadow: none;
-    background: transparent;
-}
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container:hover,
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container:hover {
-    transform: scale(1.05);
-    background: transparent;
-    box-shadow: none;
-}
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container .avatar,
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container .avatar {
-    position: relative;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-}
-/* volume + shine overlay */
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container .avatar::after,
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container .avatar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow: inset -3px -5px 9px rgba(0, 0, 0, 0.18);
-    background: radial-gradient(circle at 30% 24%, rgba(255,255,255,0.6), transparent 42%);
-}
-/* selected: accent ring + glow + heart pop */
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container.selected,
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container.selected {
-    background: transparent;
-    box-shadow: none;
-    transform: scale(1.05);
-}
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container.selected .avatar,
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container.selected .avatar {
-    box-shadow: 0 0 0 3px var(--sp-accent),
-        0 0 16px color-mix(in srgb, var(--sp-accent) 60%, transparent);
-}
 
 /* ---- HEART: pastel card + emoji overlay + white avatar --- */
 #user_avatar_block.sp-enabled.sp-theme-heart-pink .avatar-container,
@@ -791,9 +651,6 @@
     box-sizing: border-box;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
-
-/* Cute heart dot -> emoji, for all cute themes */
-#user_avatar_block.sp-enabled.sp-theme-bubble-pink .avatar-container.selected::after,
 #user_avatar_block.sp-enabled.sp-theme-heart-pink .avatar-container.selected::after {
     content: "💗";
     background: none;
@@ -804,7 +661,6 @@
     top: 2px;
     right: 4px;
 }
-#user_avatar_block.sp-enabled.sp-theme-bubble-sky .avatar-container.selected::after,
 #user_avatar_block.sp-enabled.sp-theme-heart-sky .avatar-container.selected::after {
     content: "💙";
     background: none;
@@ -886,3 +742,110 @@
     color: #999999 !important;
     opacity: 1 !important;
 }
+
+
+/* Compact settings: inherit the active SillyTavern theme. */
+.simple-persona-settings .inline-drawer-content {
+    padding: 4px 12px 12px;
+    box-sizing: border-box;
+}
+.simple-persona-settings .simple-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin: 0;
+    text-align: left;
+}
+.simple-persona-settings .simple-setting-row > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.simple-persona-settings .simple-setting-controls {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.simple-persona-settings .simple-setting-controls:disabled {
+    opacity: 0.5;
+}
+.simple-persona-settings input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+.simple-persona-settings .simple-setting-row select {
+    flex: 0 1 170px;
+    min-width: 0;
+    max-width: 65%;
+    width: 65%;
+    margin: 0;
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+}
+.simple-persona-settings .simple-setting-size {
+    padding: 10px 0;
+}
+.simple-persona-settings .simple-setting-size-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+.simple-persona-settings .simple-setting-size-label output {
+    opacity: 0.75;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.simple-persona-settings input[type="range"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    margin: 0;
+}
+.simple-persona-settings .simple-setting-colors {
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 15%, transparent);
+}
+.simple-persona-settings .simple-setting-colors summary {
+    min-height: 36px;
+    cursor: pointer;
+}
+.simple-persona-settings .simple-setting-color-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 0;
+    margin: 0;
+}
+.simple-persona-settings input[type="color"] {
+    width: 36px;
+    height: 32px;
+    flex: 0 0 36px;
+    padding: 2px;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+.simple-persona-settings input[type="color"]:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+@media (pointer: coarse) {
+    .simple-persona-settings .simple-setting-row { min-height: 48px; }
+    .simple-persona-settings .simple-setting-row select { font-size: max(16px, 1em); }
+    .simple-persona-settings .simple-setting-colors summary { min-height: 44px; }
+    .simple-persona-settings input[type="color"] { height: 44px; width: 44px; flex-basis: 44px; }
+}
+

@@ -2,7 +2,13 @@ import { extension_settings } from '../../../extensions.js';
 import { saveSettingsDebounced } from '../../../../script.js';
 
 const MODULE = 'simplePersona';
-const THEMES = ['soft', 'paper', 'polaroid', 'circle', 'magazine', 'sticker', 'tcg', 'glass', 'crystal-glass-light', 'bubble-pink', 'bubble-sky', 'heart-pink', 'heart-sky', 'bare-white', 'bare-black'];
+const THEMES = ['soft', 'polaroid', 'circle', 'magazine', 'sticker', 'tcg', 'crystal-glass-light', 'heart-pink', 'heart-sky', 'bare-white', 'bare-black'];
+const RETIRED_THEMES = {
+    paper: 'soft',
+    glass: 'crystal-glass-light',
+    'bubble-pink': 'heart-pink',
+    'bubble-sky': 'heart-sky',
+};
 
 const defaultSettings = {
     enabled: true,
@@ -27,7 +33,12 @@ function getSettings() {
             extension_settings[MODULE][key] = defaultSettings[key];
         }
     }
-    return extension_settings[MODULE];
+    const settings = extension_settings[MODULE];
+    if (!THEMES.includes(settings.theme)) {
+        settings.theme = RETIRED_THEMES[settings.theme] || defaultSettings.theme;
+        saveSettingsDebounced();
+    }
+    return settings;
 }
 
 /** Write a class / CSS var only when it actually changes (avoids needless style recalcs). */
@@ -45,7 +56,7 @@ function setClass(el, cls, on) {
 function applyThemeToEl(el) {
     if (!el) return;
     const settings = getSettings();
-    for (const t of THEMES) {
+    for (const t of [...THEMES, ...Object.keys(RETIRED_THEMES)]) {
         setClass(el, 'sp-theme-' + t, settings.theme === t);
     }
     if (settings.useCustomAccent && settings.accentColor) {
@@ -198,68 +209,60 @@ async function addSettingsPanel() {
     <div class="simple-persona-settings">
         <div class="inline-drawer">
             <div class="inline-drawer-toggle inline-drawer-header">
-                <b>Simple Persona</b>
+                <b>심플 페르소나</b>
                 <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
             </div>
             <div class="inline-drawer-content">
-                <label class="checkbox_label" for="sp-enabled">
-                    <input id="sp-enabled" type="checkbox">
-                    <span>Enable card grid</span>
+                <label class="simple-setting-row" for="sp-enabled">
+                    <span>카드 그리드 사용</span>
+                    <input id="sp-enabled" type="checkbox" role="switch">
                 </label>
-                <label class="checkbox_label" for="sp-show-current-bar">
-                    <input id="sp-show-current-bar" type="checkbox">
-                    <span>Show "current persona" bar on top</span>
-                </label>
-
-                <div class="flex-container flexFlowColumn" style="margin-top:8px;">
-                    <label for="sp-theme"><small>Theme preset</small></label>
-                    <select id="sp-theme" class="text_pole">
-                        <option value="soft">Soft (default)</option>
-                        <option value="paper">Paper</option>
-                        <option value="polaroid">Polaroid</option>
-                        <option value="circle">Circle</option>
-                        <option value="magazine">Magazine</option>
-                        <option value="sticker">Sticker</option>
-                        <option value="tcg">Trading Card</option>
-                        <option value="glass">Glass</option>
-                        <option value="crystal-glass-light">Crystal Glass Light</option>
-                        <option value="bubble-pink">Bubble Pink 🫧💕</option>
-                        <option value="bubble-sky">Bubble Sky 🫧💙</option>
-                        <option value="heart-pink">Heart Pink 💕</option>
-                        <option value="heart-sky">Heart Sky 💙</option>
-                        <option value="bare-white">Bare White ⬜</option>
-                        <option value="bare-black">Bare Black ⬛</option>
-                    </select>
-                </div>
-
-                <label class="checkbox_label" for="sp-use-accent" style="margin-top:8px;">
-                    <input id="sp-use-accent" type="checkbox">
-                    <span>Custom selected-card color</span>
-                </label>
-                <div class="flex-container alignItemsCenter" id="sp-accent-row" style="gap:8px;">
-                    <input id="sp-accent-color" type="color" style="width:42px;height:28px;padding:0;border:none;background:none;cursor:pointer;">
-                    <small class="text_muted">Selected card (glow, border &amp; dot)</small>
-                </div>
-
-                <label class="checkbox_label" for="sp-use-card" style="margin-top:8px;">
-                    <input id="sp-use-card" type="checkbox">
-                    <span>Custom normal-card color</span>
-                </label>
-                <div class="flex-container alignItemsCenter" id="sp-card-row" style="gap:8px;">
-                    <input id="sp-card-color" type="color" style="width:42px;height:28px;padding:0;border:none;background:none;cursor:pointer;">
-                    <small class="text_muted">All unselected cards</small>
-                </div>
-
-                <hr style="margin:10px 0; opacity:0.2;">
-                <div class="flex-container flexFlowColumn" style="margin-top:4px;">
-                    <label for="sp-card-min"><small>Size (small ↔ large)</small></label>
-                    <input id="sp-card-min" type="range" min="30" max="200" step="5" class="text_pole" style="width:100%;">
-                </div>
-
-                <small class="text_muted" style="display:block;margin-top:8px;">
-                    Restyles the native Persona Management panel into a card
-                    grid. All original features keep working.
-                </small>
+                <fieldset id="sp-controls" class="simple-setting-controls" aria-label="카드 표시 설정">
+                    <label class="simple-setting-row" for="sp-show-current-bar">
+                        <span>현재 페르소나 표시</span>
+                        <input id="sp-show-current-bar" type="checkbox" role="switch">
+                    </label>
+                    <label class="simple-setting-row" for="sp-theme">
+                        <span>테마</span>
+                        <select id="sp-theme" class="text_pole">
+                            <option value="soft">Soft (기본)</option>
+                            <option value="polaroid">Polaroid</option>
+                            <option value="circle">Circle</option>
+                            <option value="magazine">Magazine</option>
+                            <option value="sticker">Sticker</option>
+                            <option value="tcg">Trading Card</option>
+                            <option value="crystal-glass-light">Crystal Glass Light</option>
+                            <option value="heart-pink">Heart Pink 💕</option>
+                            <option value="heart-sky">Heart Sky 💙</option>
+                            <option value="bare-white">Bare White ⬜</option>
+                            <option value="bare-black">Bare Black ⬛</option>
+                        </select>
+                    </label>
+                    <div class="simple-setting-size">
+                        <div class="simple-setting-size-label">
+                            <label for="sp-card-min">카드 크기</label>
+                            <output id="sp-card-min-value" for="sp-card-min"></output>
+                        </div>
+                        <input id="sp-card-min" type="range" min="30" max="200" step="5">
+                    </div>
+                    <details class="simple-setting-colors">
+                        <summary>색상 직접 설정</summary>
+                        <div class="simple-setting-row">
+                            <label class="simple-setting-color-label" for="sp-use-accent">
+                                <input id="sp-use-accent" type="checkbox">
+                                <span>선택한 카드</span>
+                            </label>
+                            <input id="sp-accent-color" type="color" aria-label="선택한 카드 색상">
+                        </div>
+                        <div class="simple-setting-row">
+                            <label class="simple-setting-color-label" for="sp-use-card">
+                                <input id="sp-use-card" type="checkbox">
+                                <span>일반 카드</span>
+                            </label>
+                            <input id="sp-card-color" type="color" aria-label="일반 카드 색상">
+                        </div>
+                    </details>
+                </fieldset>
             </div>
         </div>
     </div>`;
@@ -267,6 +270,7 @@ async function addSettingsPanel() {
     $('#extensions_settings2').append(html);
 
     const $enabled = $('#sp-enabled');
+    const $controls = $('#sp-controls');
     const $bar = $('#sp-show-current-bar');
     const $theme = $('#sp-theme');
     const $useAccent = $('#sp-use-accent');
@@ -275,6 +279,7 @@ async function addSettingsPanel() {
     const $card = $('#sp-card-color');
 
     $enabled.prop('checked', settings.enabled);
+    $controls.prop('disabled', !settings.enabled);
     $bar.prop('checked', settings.showCurrentBar);
     $theme.val(settings.theme);
     $useAccent.prop('checked', settings.useCustomAccent);
@@ -286,6 +291,7 @@ async function addSettingsPanel() {
 
     $enabled.on('change', function () {
         settings.enabled = $(this).prop('checked');
+        $controls.prop('disabled', !settings.enabled);
         saveSettingsDebounced();
         applyEnabledState();
     });
@@ -323,9 +329,12 @@ async function addSettingsPanel() {
     });
 
     const $cardMin = $('#sp-card-min');
+    const $cardMinValue = $('#sp-card-min-value');
     $cardMin.val(settings.cardMin);
+    $cardMinValue.text(settings.cardMin + ' px');
     $cardMin.on('input', function () {
         settings.cardMin = parseInt($(this).val(), 10);
+        $cardMinValue.text(settings.cardMin + ' px');
         saveSettingsDebounced();
         applyTheme();
     });
@@ -360,3 +369,4 @@ jQuery(async () => {
         console.error('[Simple Persona] init failed:', e);
     }
 });
+
