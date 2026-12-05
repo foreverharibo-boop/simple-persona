@@ -55,7 +55,8 @@
 /* ---- Magazine preset (photo bg + text overlay) ----------- */
 #user_avatar_block.sp-enabled.sp-theme-magazine,
 #sp-current-bar.sp-theme-magazine {
-    --sp-radius: 14px;
+    --sp-radius: 4px;
+    --sp-magazine-edge: rgba(0, 0, 0, 0.75);
     --sp-card-bg: #000;
     --sp-card-bg-hover: #000;
     --sp-card-bg-active: #000;
@@ -467,8 +468,35 @@
 #user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container {
     padding: 0;
     height: auto;
-    overflow: hidden;
+    overflow: hidden !important;
     justify-content: flex-start;
+    border: 0 !important;
+    border-radius: var(--sp-radius) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    isolation: isolate;
+}
+/* A single overlaid 1px frame avoids stacked avatar/card borders and
+   does not subtract space from the photo's 3:4 sizing. */
+#user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    border: 1px solid var(--sp-magazine-edge);
+    border-radius: inherit;
+    background: none;
+    pointer-events: none;
+}
+#user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container.default_persona {
+    --sp-magazine-edge: var(--golden, #d4af37);
+}
+#user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container.selected {
+    --sp-magazine-edge: var(--sp-accent);
+}
+#user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container.selected::after {
+    z-index: 3;
 }
 #user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container .avatar {
     width: 100% !important;
@@ -477,7 +505,11 @@
     border-radius: 0 !important;
     margin: 0;
 }
+#user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container .avatar,
 #user_avatar_block.sp-enabled.sp-theme-magazine .avatar-container .avatar img {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     border-radius: 0 !important;
 }
 #user_avatar_block.sp-enabled.sp-theme-magazine .character_select_container {
