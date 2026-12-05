@@ -920,3 +920,9 @@
     opacity: 0.4;
     cursor: default;
 }
+
+/* Hide only the display title beneath a persona's name. Keep the
+   stored title, name, prompt and current-persona bar untouched. */
+#user_avatar_block.sp-enabled.sp-hide-titles .avatar-container .ch_additional_info {
+    display: none !important;
+}

@@ -13,6 +13,7 @@ const RETIRED_THEMES = {
 const defaultSettings = {
     enabled: true,
     showCurrentBar: true,
+    hidePersonaTitles: false,
     theme: 'soft',
     useCustomAccent: false,
     accentColor: '#c8a0e6',
@@ -83,7 +84,9 @@ function applyThemeToEl(el) {
 
 /** Apply theme to both the grid block and the current-persona bar. */
 function applyTheme() {
-    applyThemeToEl(document.getElementById('user_avatar_block'));
+    const block = document.getElementById('user_avatar_block');
+    applyThemeToEl(block);
+    if (block) setClass(block, 'sp-hide-titles', !!getSettings().hidePersonaTitles);
     applyThemeToEl(document.getElementById('sp-current-bar'));
 }
 
@@ -238,6 +241,10 @@ async function addSettingsPanel() {
                             <option value="bare-black">Bare Black ⬛</option>
                         </select>
                     </label>
+                    <label class="simple-setting-row" for="sp-hide-titles">
+                        <span>페르소나 타이틀 숨기기</span>
+                        <input id="sp-hide-titles" type="checkbox" role="switch">
+                    </label>
                     <div class="simple-setting-size">
                         <div class="simple-setting-size-label">
                             <label for="sp-card-min">카드 크기</label>
@@ -273,6 +280,7 @@ async function addSettingsPanel() {
     const $controls = $('#sp-controls');
     const $bar = $('#sp-show-current-bar');
     const $theme = $('#sp-theme');
+    const $hideTitles = $('#sp-hide-titles');
     const $useAccent = $('#sp-use-accent');
     const $accent = $('#sp-accent-color');
     const $useCard = $('#sp-use-card');
@@ -282,6 +290,7 @@ async function addSettingsPanel() {
     $controls.prop('disabled', !settings.enabled);
     $bar.prop('checked', settings.showCurrentBar);
     $theme.val(settings.theme);
+    $hideTitles.prop('checked', settings.hidePersonaTitles);
     $useAccent.prop('checked', settings.useCustomAccent);
     $accent.val(settings.accentColor);
     $accent.prop('disabled', !settings.useCustomAccent);
@@ -299,6 +308,11 @@ async function addSettingsPanel() {
         settings.showCurrentBar = $(this).prop('checked');
         saveSettingsDebounced();
         syncCurrentBar();
+    });
+    $hideTitles.on('change', function () {
+        settings.hidePersonaTitles = $(this).prop('checked');
+        saveSettingsDebounced();
+        applyTheme();
     });
     $theme.on('change', function () {
         settings.theme = $(this).val();
