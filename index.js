@@ -212,7 +212,7 @@ async function addSettingsPanel() {
     <div class="simple-persona-settings">
         <div class="inline-drawer">
             <div class="inline-drawer-toggle inline-drawer-header">
-                <b>심플 페르소나</b>
+                <b>Simple Persona</b>
                 <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
             </div>
             <div class="inline-drawer-content">
